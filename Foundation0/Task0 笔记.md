@@ -1,58 +1,71 @@
-# Task 0 代码积累（自用）
+# Foundation 0 代码笔记
 
-## 输入
-input 输入默认为字符串形式，要转化为整数型应为 int(input())
-加 split() 表示以空格为间隔
-```
-a , b = map(int,input().split)
-```
-## 输出
-print 默认以换行 (/n) 为 end
-设置 end ：
-``` python
- print(a,sep=" ")
- ```
-## List
+## 输入和输出
 
-list 下标从零开始
-### 输入
-```
-nums = list(map(int,input().split()))
-nums.append()    ##从末尾加入
-nums.insert(1," 1") ##指定位置插入，不替换
-nums.extend([1,2])  ##从末尾加入多个元素
-nums[1] = "2" 
-```
+input() 读入一行，返回字符串。读取两个用空白隔开的整数时，先调用 split()，再用 int 转换每一项。
 
-### 修改
-```
-nums.remove("1") ##删除第一个"1"
-last = nums.pop() ##删除并返回最后一个元素
-del nums[1] ## 删除指定下标的元素
-nums.clear
-```
+~~~python
+a, b = map(int, input().split())
+print(a + b)
+~~~
 
-### 排序与反转
-```
-nums.sort ##升序排列
-nums.sort(reverse = True) ##降序排列
-nums.reverse ##反转
-```
+sep 决定多个值之间的分隔符，end 决定末尾加什么。默认的 end 是换行符 \n。
 
-### 切片操作
-```
-print(nums[strat:stop:step])
-```
+~~~python
+print(2, 3, sep="+", end="=")
+print(5)  # 两次输出合起来是 2+3=5
+~~~
 
-### 查询与统计
-```
-nums.index("1") ## 返回出现该元素的下标
-nums.count("1") ## 返回出现该元素的次数
-"1" in nums ## 判断是否出现该元素
-```
+## 列表
 
-## for 
-记得加冒号
+下标从 0 开始。下面各段分别给出初始列表，方便单独运行。
 
+### 添加元素和修改元素
 
+~~~python
+nums = [1, 2]
+nums.append(3)       # 末尾加入一个值
+nums.insert(1, 9)    # 在下标 1 前插入，原元素向后移动
+nums.extend([4, 5])  # 逐个加入多个值
+nums[1] = 8          # 替换下标 1 的值
+print(nums)          # [1, 8, 2, 3, 4, 5]
+~~~
 
+### 查找与删除
+
+~~~python
+nums = [1, 2, 1, 3]
+print(1 in nums, "1" in nums)  # True False
+print(nums.index(1), nums.count(1))  # 0 2
+nums.remove(1)   # 按值删除第一个 1
+last = nums.pop()  # 移除并返回最后一个值
+del nums[0]      # 按下标删除
+print(nums, last)  # [1] 3
+nums.clear()
+print(nums)      # []
+~~~
+
+### 排序、反转和切片
+
+~~~python
+nums = [3, 1, 2]
+nums.sort()
+print(nums)  # [1, 2, 3]
+nums.sort(reverse=True)
+print(nums)  # [3, 2, 1]
+nums.reverse()
+print(nums)  # [1, 2, 3]
+print(nums[0:2:1])  # [1, 2]
+print(nums[::-1])   # [3, 2, 1]
+~~~
+
+切片写作 nums[start:stop:step]，包含起点，不包含终点。reverse() 原地修改列表，切片会产生新列表。
+
+## 循环与边界
+
+~~~python
+for i in range(1, 4):
+    print(i)  # 依次输出 1、2、3
+~~~
+
+遍历闭区间时，range 的终点要多加 1。题目中的编号从 1 开始时，编号 u 对应下标 u - 1。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python 动手课"
+  short_description: "用中文拆解程序，配合离线自测、代码评审和答辩练习逐步掌握 Python"
+  default_prompt: "用 $python-practice-tutor 带我学这道 Python 题，先展示输入、数据流和预期输出，把核心逻辑留给我写。"

@@ -6,4 +6,4 @@
 | Logistic 函数绘图 | Matplotlib | 未开始 |
 | 矩阵操作与广播 | NumPy | 未开始 |
 
-[查看网页采集作业](../web_scraping/)
+[查看网页采集作业](../网页采集/)

@@ -5,7 +5,7 @@ r"""第 17 课 | 从回答链接里认出问题
 运行：
   默认离线：在 VS Code 打开本文件按 F5。
   真实页面：在仓库根目录打开终端运行
-      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\17_zhihu_question_ids.py --live
+      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\02_playwright\17_zhihu_question_ids.py --live
 联网：默认不联网；--live 使用第十六课已经登录的本地资料目录，只打印，不写文件。
 说明：真实话题页第一次观察：105 条 href、去重 85 条；直接问题链接 2 条，
       回答链接 17 条。回答链接里同一个问题 ID 可能出现多次。

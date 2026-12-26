@@ -5,7 +5,7 @@ r"""第 19 课 | 打开一个问题页，读字段
 运行：
   默认离线：在 VS Code 打开本文件按 F5，用本地假问题页看候选字段的输出。
   真实页面：在仓库根目录打开终端运行
-      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\19_zhihu_question_probe.py --live 12345
+      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\02_playwright\19_zhihu_question_probe.py --live 12345
 联网：默认不联网；--live 使用第十六课保存的登录资料，只打印，不写文件。
 说明：命令行最后一个数字是问题 ID；12345 为示例，实测请换成自己的问题 ID。
 """

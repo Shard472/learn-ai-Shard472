@@ -5,7 +5,7 @@ r"""第 18 课 | 看话题页怎么加载更多问题
 运行：
   默认离线：在 VS Code 打开本文件按 F5，用假数据看“每轮新增问题”的输出。
   真实页面：在仓库根目录打开终端运行
-      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\18_zhihu_load_more.py --live
+      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\02_playwright\18_zhihu_load_more.py --live
 联网：默认不联网；--live 使用第十六课保存的登录资料，滚动真实话题页，只打印，不写文件。
 说明：第一屏实测：111 条 href，11 个不同问题 ID。考核要求 20 个不同问题，每题 10 条回答。
 """

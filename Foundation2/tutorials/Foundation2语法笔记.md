@@ -2,7 +2,7 @@
 
 此文件是 AI 写的，仅供个人学习时看的小抄
 
-更新于 2026-12-25 · 第 1～19 课 · 读一个问题页
+第 1～26 课 · 通知采集与浏览器自动化
 
 在 VS Code 打开本文件，按 **Ctrl+K**，松开后按 **V**，在侧边打开预览。左边切回练习文件，右边留着笔记。用 Ctrl+F 搜方法名或下表里的关键词。
 
@@ -25,7 +25,7 @@
 
 ## 1 · XPath 从哪里找，要取什么
 
-对应 [第一课](./01_first_page.py) 和 [第四课](./04_notice_list.py)。先看手里的是整棵树 tree，还是某一条记录 node。
+对应 [第一课](./01_requests_xpath/01_first_page.py) 和 [第四课](./01_requests_xpath/04_notice_list.py)。先看手里的是整棵树 tree，还是某一条记录 node。
 
 | 写法 | 从哪里找 |
 |---|---|
@@ -76,7 +76,7 @@ print(node.xpath("./a/text()")[0].strip())  # 星图
 
 ### 第五课 · 标签之间的文字
 
-[练习 05](./05_notice_fields.py) 中，日期、部门、标题在三个不同的位置。先找文字直接属于哪个标签。
+[练习 05](./01_requests_xpath/05_notice_fields.py) 中，日期、部门、标题在三个不同的位置。先找文字直接属于哪个标签。
 
 ```python
 from lxml import html
@@ -91,7 +91,7 @@ print(node.xpath("./a/text()"))     # ['夜间开放']
 
 ## 2 · 请求网页，再解析 HTML
 
-对应 [第一课](./01_first_page.py)。以下函数只定义步骤，调用时才会访问传入的网址。
+对应 [第一课](./01_requests_xpath/01_first_page.py)。以下函数只定义步骤，调用时才会访问传入的网址。
 
 ~~~python
 import requests
@@ -118,7 +118,7 @@ def read_page(url: str) -> str:
 
 ## 3 · 补全网址，配对两个列表
 
-对应 [第二课](./02_notice_details.py)。第一个参数传当前页面的完整网址，第二个参数传从网页拿到的 href。
+对应 [第二课](./01_requests_xpath/02_notice_details.py)。第一个参数传当前页面的完整网址，第二个参数传从网页拿到的 href。
 
 ~~~python
 from urllib.parse import urljoin
@@ -149,7 +149,7 @@ print(pairs)  # [('地图', 'A1'), ('星图', 'B2')]
 
 ## 4 · 清洗字符串
 
-对应 [第三课](./03_notice_csv.py)。下面每行使用同一个原始字符串。字符串方法返回新值，原字符串不变。
+对应 [第三课](./01_requests_xpath/03_notice_csv.py)。下面每行使用同一个原始字符串。字符串方法返回新值，原字符串不变。
 
 ~~~python
 s = "  甲  乙\n丙  "
@@ -213,7 +213,7 @@ print(rows[0]["位置"])  # B2
 
 ## 6 · 写入 CSV，再读回
 
-对应 [第三课](./03_notice_csv.py)。下面是独立示例，只定义函数。调用 write_books 会新建文件，已存在时拒绝覆盖。
+对应 [第三课](./01_requests_xpath/03_notice_csv.py)。下面是独立示例，只定义函数。调用 write_books 会新建文件，已存在时拒绝覆盖。
 
 ~~~python
 import csv
@@ -267,7 +267,7 @@ def read_books(path: Path) -> list[dict[str, str]]:
 
 ## 8 · 缺字段时怎样继续处理
 
-[第 8 课练习](./08_missing_fields.py) · [整页实战](./07b_page_practice.py)
+[第 8 课练习](./01_requests_xpath/08_missing_fields.py) · [整页实战](./01_requests_xpath/07b_page_practice.py)
 
 `try` 中只放可能出错的步骤。`except IndexError` 处理下标越界，其他异常仍会显示，方便发现拼写错误。
 
@@ -296,7 +296,7 @@ print(kept)  # ["星图", "海图"]
 - `return` 结束当前函数。
 - `if not title or not href:` 表示标题或原始链接至少有一个为空。先检查原始链接，避免把空链接拼成列表页地址。
 
-## 9 · [正文中的嵌套文字](./09_notice_content.py)
+## 9 · [正文中的嵌套文字](./01_requests_xpath/09_notice_content.py)
 
 ```python
 from lxml import html
@@ -309,7 +309,7 @@ print(p.text_content())       # 北门8点开
 
 段内用 `"".join(p.xpath(".//text()"))` 或 `p.text_content()`，最后用 `.strip()` 清理整段首尾。段落之间用 `"\n".join(paragraphs)`，先跳过空段。直接把整页文字合并可能混入导航并丢失段落边界。
 
-## 10 · [筛选附件与读取网址参数](./10_attachment_links.py)
+## 10 · [筛选附件与读取网址参数](./01_requests_xpath/10_attachment_links.py)
 
 附件列表可能和正文容器并列。从整棵树定位，先取链接节点，再从每个节点取文字和属性，避免名称与网址错位。
 
@@ -476,7 +476,7 @@ print(book)  # ['甲', '乙']
 
 ## 第 15 课 · 浏览器、标签页和定位器
 
-对应 [第十五课](./15_browser_basics.py)。先用本地假页面，不访问知乎。
+对应 [第十五课](./02_playwright/15_browser_basics.py)。先用本地假页面，不访问知乎。
 
 ```python
 from playwright.sync_api import sync_playwright
@@ -504,7 +504,7 @@ with sync_playwright() as p:
 
 ## 第 16 课 · 登录并观察真实话题页
 
-对应 [第十六课](./16_zhihu_observe.py)。这一课只观察链接，不写 CSV；真实页面结构要以登录后实际看到的为准。
+对应 [第十六课](./02_playwright/16_zhihu_observe.py)。这一课只观察链接，不写 CSV；真实页面结构要以登录后实际看到的为准。
 
 ```python
 import os
@@ -537,7 +537,7 @@ with sync_playwright() as p:
 
 ## 第 17 课 · 从回答链接里认出问题
 
-对应 [第十七课](./17_zhihu_question_ids.py)。真实话题页第一次观察：105 条 href、去重 85 条；直接问题链接 2 条，回答链接 17 条。17 条回答链接不等于 17 个问题。
+对应 [第十七课](./02_playwright/17_zhihu_question_ids.py)。真实话题页第一次观察：105 条 href、去重 85 条；直接问题链接 2 条，回答链接 17 条。17 条回答链接不等于 17 个问题。
 
 ```python
 from urllib.parse import urlsplit
@@ -558,7 +558,7 @@ print(path.split("/"))         # ['', 'question', '70001', 'answer', '70002']
 
 ## 第 18 课 · 滚到底部，看会不会加载更多
 
-对应 [第十八课](./18_zhihu_load_more.py)。第一屏实测 111 条 href、11 个不同问题 ID；17 条回答链接和 2 条问题链接合并后也只有 11 个问题，少于考核要求的 20 个。
+对应 [第十八课](./02_playwright/18_zhihu_load_more.py)。第一屏实测 111 条 href、11 个不同问题 ID；17 条回答链接和 2 条问题链接合并后也只有 11 个问题，少于考核要求的 20 个。
 
 ```python
 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -577,7 +577,7 @@ print(page.evaluate("window.scrollY"), page.evaluate("document.body.scrollHeight
 
 ## 第 19 课 · 打开一个问题页，读字段
 
-对应 [第十九课](./19_zhihu_question_probe.py)。已经有 21 个问题 ID，够 20 个；这一课先读 1 个问题页，确认问题名、问题具体内容和 1 条回答纯文本的取法，不写 CSV。
+对应 [第十九课](./02_playwright/19_zhihu_question_probe.py)。已经有 21 个问题 ID，够 20 个；这一课先读 1 个问题页，确认问题名、问题具体内容和 1 条回答纯文本的取法，不写 CSV。
 
 ```python
 title = page.locator("h1").first.inner_text()
@@ -600,3 +600,17 @@ print(" ".join(body.split())[:600])
 - 2026-12-25 · 收录第 17 课：urlsplit 取 path、按路径段取问题 ID、按问题 ID 去重。
 - 2026-12-25 · 收录第 18 课：page.evaluate 滚动、scrollY/scrollHeight、每轮新增问题 ID 的比较与停止条件。
 - 2026-12-25 · 收录第 19 课：问题页候选选择器、inner_text 可见文本、clean_text 压平空白、/answer/ 链接计数。
+
+## 20～26 · 从页面到 CSV
+
+| 课程 | 关键操作 | 自查 |
+| --- | --- | --- |
+| 20 | 在回答卡片内定位正文 | 没有描述时返回空字符串，空白回答跳过 |
+| 21 | 点击前记录卡片数 | 已有 5 张时，等待 nth(5) 出现 |
+| 22 | 用字典组合标题、描述、回答 | 目标 10 条，只有 8 条时返回“还差 2 条” |
+| 23 | 按问题编号去重并分类 | 达标记录进入 ready，其余进入 issues |
+| 24 | 每条回答写一行 | 20 题各 10 条，读回 200 条记录，表头另计 |
+| 25 | 先检查 HTTP 状态与页面内容 | 访问受限时停止，不能当作零回答 |
+| 26 | 在单张卡片内等候展开 | 模拟页先更新正文再移除按钮，等待时使用 hidden |
+
+和 [知乎作业](../homework/web_scraping/02_zhihu/) 对照时，先看 questions.py 的题号去重，再看 answers.py 的回答编号去重。两条回答即使文字相同，也可以有不同的编号。

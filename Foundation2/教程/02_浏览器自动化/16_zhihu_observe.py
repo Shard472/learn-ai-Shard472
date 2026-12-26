@@ -4,7 +4,7 @@ r"""第 16 课 | 先观察真实话题页
 运行：
   默认离线：在 VS Code 打开本文件按 F5，只用本地假页面，不联网。
   真实页面：在仓库根目录打开终端运行
-      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\02_playwright\16_zhihu_observe.py --live
+      & .\Foundation2\.venv\Scripts\python.exe .\Foundation2\教程\02_浏览器自动化\16_zhihu_observe.py --live
 联网：默认不联网；--live 会打开知乎，需要你本人在浏览器窗口里扫码登录。
 写入：默认不写文件；--live 把登录状态保存在项目外的本地浏览器资料目录
       %LOCALAPPDATA%/xier-zhihu-profile。

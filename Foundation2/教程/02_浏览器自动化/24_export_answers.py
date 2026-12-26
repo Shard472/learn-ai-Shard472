@@ -3,7 +3,7 @@
 在 Foundation2 的 .venv 中按 F5。保留同目录的第 20～23 课，只改三个 pass。
 全程离线。单项测试各自使用临时目录，不依赖前一个动手的答案。
 三组通过后自动跑两项联测。默认只用临时文件，不改正式作业。
-想保留虚构样例，在 02_playwright 目录运行 ../../.venv/Scripts/python.exe 24_export_answers.py --demo
+想保留虚构样例，在 02_浏览器自动化 目录运行 ../../.venv/Scripts/python.exe 24_export_answers.py --demo
 联测通过后会在旁边的“示例输出”新建一份带随机后缀的 CSV，不覆盖旧文件。
 """
 import csv

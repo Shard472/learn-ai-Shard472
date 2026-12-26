@@ -1,6 +1,6 @@
 """公开教学通知采集。Python 3.10+，依赖 requests 和 lxml。
 
-先运行 practice/14_check_crawler.py 离线检查。
+先运行 tutorials/14_check_crawler.py 离线检查。
 联网时传入 --start 列表页网址 --limit 3 --output 本地CSV路径。
 limit 是目标总条数。重复运行会扫描已有 CSV，从首页开始跳过已保存的详情。
 """

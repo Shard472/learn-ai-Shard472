@@ -4,7 +4,7 @@
 
 ## 1. 小白场景为什么让整个游戏都启动不了？
 
-打开 [Campus_IF_Love.py](../Campus_IF_Love/Campus_IF_Love.py)，搜索 `def scene_xiaobai`。看第 83、94、95 行，特别留意每行开头的空格。
+打开 [Campus_IF_Love.py](../02_校园恋爱/Campus_IF_Love.py)，搜索 `def scene_xiaobai`。看第 83、94、95 行，特别留意每行开头的空格。
 
 当时的查验记录显示，旧版的 `if` 前有 8 个空格，配对的 `else` 前有 16 个空格。下面把问题缩小到四行，假设这段在一个函数里。只用眼睛读，别贴回项目。
 

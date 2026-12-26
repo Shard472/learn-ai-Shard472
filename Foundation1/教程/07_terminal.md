@@ -51,19 +51,19 @@ python -c "import sys; print(sys.executable)"
 ```
 
 - `Set-Location` 切换工作目录。含空格的路径用引号包起来。
-- `Get-ChildItem` 列出当前目录的内容。能看到 `tutorials` 和 `WhiteDragonLibrary` 就找对地方了。
+- `Get-ChildItem` 列出当前目录的内容。能看到 `教程` 和 `04_白龙图书馆` 就找对地方了。
 - `Get-Command` 列出命令候选。`-c` 让 Python 执行引号里的代码，打印实际运行的解释器路径后退出。
 
 现在手动启动同一个脚本。等留言提示出现，输入任意一句话，按回车。
 
 ```powershell
-python .\tutorials\07_terminal.py
+python .\教程\07_terminal.py
 ```
 
 如果 `python` 找不到或打开了商店，可以直接用之前作业用过的解释器。下面的 `&` 让 PowerShell 执行引号里的程序路径，后面是交给它的脚本路径。
 
 ```powershell
-& (Get-Command python).Source '.\tutorials\07_terminal.py'
+& (Get-Command python).Source '.\教程\07_terminal.py'
 ```
 
 **怎样读懂运行按钮**
@@ -80,11 +80,11 @@ python .\tutorials\07_terminal.py
 - 把py文件和终端的输入交给python解释器
 ## 第三关　同一个文件，换个位置启动
 
-第二关运行时，工作目录在 `Foundation1`，脚本在它的 `tutorials` 子目录。现在逐行执行下面的命令。
+第二关运行时，工作目录在 `Foundation1`，脚本在它的 `教程` 子目录。现在逐行执行下面的命令。
 
 ```powershell
-Set-Location -LiteralPath './tutorials'
-Test-Path -LiteralPath '.\tutorials\07_terminal.py'
+Set-Location -LiteralPath './教程'
+Test-Path -LiteralPath '.\教程\07_terminal.py'
 Test-Path -LiteralPath '.\07_terminal.py'
 python .\07_terminal.py
 ```
@@ -96,15 +96,15 @@ python .\07_terminal.py
 **我的观察**
 
 - 两次检查的结果依次是……。第一个路径多走了哪一层？
-- False和True，tutorials这一层
+- False和True，教程这一层
 - 换目录后，工作目录和脚本文件的位置分别发生了什么变化？
-- 工作目录从Foundation1变成Foundation1\tutorials，脚本文件的位置没变
+- 工作目录从Foundation1变成Foundation1\教程，脚本文件的位置没变
 ## 最后一站　自己启动白龙图书馆
 
 从第三关结束的位置出发，进入放着图书馆入口的目录。
 
 ```powershell
-Set-Location -LiteralPath '..\WhiteDragonLibrary'
+Set-Location -LiteralPath '..\04_白龙图书馆'
 Get-ChildItem -Name
 ```
 

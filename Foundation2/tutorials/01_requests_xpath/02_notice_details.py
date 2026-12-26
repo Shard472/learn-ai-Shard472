@@ -3,7 +3,7 @@
 和第一课放在同一个文件夹，用同一个 .venv 运行。先只写动手 1。
 先看输入和预期，保存后点运行。自测会停在第一处未通过的地方。
 如果从仓库根目录运行 PowerShell，可以用下面的命令。
-./Foundation2/.venv/Scripts/python.exe ./Foundation2/tutorials/02_notice_details.py
+./Foundation2/.venv/Scripts/python.exe ./Foundation2/tutorials/01_requests_xpath/02_notice_details.py
 
 本次路线：拼完整网址 → 配对标题和网址 → 读一篇正文 → 批量收集。
 下面的网址只是纸面例子。程序用本机临时网页，端口每次可能不同。

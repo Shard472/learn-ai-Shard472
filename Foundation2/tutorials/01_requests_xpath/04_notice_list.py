@@ -3,7 +3,7 @@
 用原来的 .venv。默认离线，先看两条通知的查询对照。通过后可在命令末尾加 --live
 读取一次公开列表，只显示第一条标题和网址，不写文件，不访问详情页。
 在仓库根目录的 PowerShell 里运行：
-./Foundation2/.venv/Scripts/python.exe ./Foundation2/tutorials/04_notice_list.py --live
+./Foundation2/.venv/Scripts/python.exe ./Foundation2/tutorials/01_requests_xpath/04_notice_list.py --live
 """
 import sys
 from importlib import import_module

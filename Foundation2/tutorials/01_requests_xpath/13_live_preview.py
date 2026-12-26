@@ -1,7 +1,7 @@
 r"""实战 1 | 用第 12 课的循环读取三条真实通知
 
 F5 只做离线测试。写完一个 pass，3/3 后可从工作区根目录运行
-& .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\13_live_preview.py --live
+& .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\01_requests_xpath\13_live_preview.py --live
 联网只预览，不落盘，不下载附件。CSV 在内存里写入、读回，检查后释放。
 
 列表页 → read_list → 每条摘要的 url → 详情页 → complete_notice

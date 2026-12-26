@@ -3,7 +3,7 @@
 先直接运行一次。若提示找不到 requests 或 lxml，在 VS Code 按 Ctrl+Shift+P，
 选择 Python: Select Interpreter，选 Foundation2 下的 .venv/Scripts/python.exe。
 也可以在工作区根目录的 PowerShell 运行下面这条命令：
-./Foundation2/.venv/Scripts/python.exe ./Foundation2/tutorials/01_requests_xpath/01_first_page.py
+./Foundation2/.venv/Scripts/python.exe ./Foundation2/教程/01_网页解析/01_first_page.py
 
 先对照每题的输入和预期，再运行看实际值。下方的本地网页服务不用背。
 """

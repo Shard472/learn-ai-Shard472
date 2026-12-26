@@ -2,7 +2,7 @@ r"""第 10 课 C | 给通知里的附件补上下载次数
 
 F5 离线自测。先做动手 1，再做动手 2。只需要改两处 pass。
 全部通过后，在仓库根目录的 PowerShell 中执行
-& .\Foundation2\.venv\Scripts\python.exe .\Foundation2\tutorials\01_requests_xpath\10c_attachment_counts.py --live
+& .\Foundation2\.venv\Scripts\python.exe .\Foundation2\教程\01_网页解析\10c_attachment_counts.py --live
 实战只读一篇公开通知，最多查第一个附件的次数，不需要下载文件。
 """
 

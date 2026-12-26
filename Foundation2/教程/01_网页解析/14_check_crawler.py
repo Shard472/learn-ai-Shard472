@@ -1,4 +1,4 @@
-"""第 14 课 | 编辑 ../../homework/web_scraping/01_fzu_notices/notices.py 中的 collect_page，再回到本文件按 F5。
+"""第 14 课 | 编辑 ../../作业/网页采集/01_教务通知/notices.py 中的 collect_page，再回到本文件按 F5。
 全程离线。每个测试使用独立的临时 CSV，不读写你的作业数据。
 
 例子：签到表已有甲，名单依次出现甲、乙、丙。签到人数上限是 2。
@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 from lxml import html
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "homework" / "web_scraping" / "01_fzu_notices"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "作业" / "网页采集" / "01_教务通知"))
 import notices as app
 
 BASE = "https://example.org/"

@@ -2,7 +2,7 @@
 
 直接运行，先看查询对照。只改两个 pass，一次写一道。全部使用虚构网页，不联网。
 在工作区根目录运行
-./Foundation2/.venv/Scripts/python.exe ./Foundation2/tutorials/01_requests_xpath/05_notice_fields.py
+./Foundation2/.venv/Scripts/python.exe ./Foundation2/教程/01_网页解析/05_notice_fields.py
 """
 
 from importlib import import_module

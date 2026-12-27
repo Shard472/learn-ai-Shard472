@@ -614,3 +614,9 @@ print(" ".join(body.split())[:600])
 | 26 | 在单张卡片内等候展开 | 模拟页先更新正文再移除按钮，等待时使用 hidden |
 
 和 [知乎作业](../作业/网页采集/02_知乎/) 对照时，先看 questions.py 的题号去重，再看 answers.py 的回答编号去重。两条回答即使文字相同，也可以有不同的编号。
+
+## 异步采集与接口分页
+
+[第 27 课](03_接口请求/27_async_notices.py) 中每批任务共用一个 Semaphore。把真正的网络等待放进 async with，使用 await asyncio.gather(*tasks) 按输入顺序收集结果。asyncio.sleep 等待时会让出执行机会。用 time.perf_counter() 计算耗时，再用串行秒数除以并发秒数。
+
+在[开源之夏](../作业/网页采集/03_开源之夏/)中，params 用于网址查询参数，json 用于发送 JSON 请求体。列表的 rows 存放项目摘要，按 programCode 去重后再请求详情。

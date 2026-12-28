@@ -4,7 +4,7 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from answers import CARDS, collect_question, collection_status
 from browser import check_access, load_sample, visit
 from questions import topic_questions
-from storage import export, load_progress, save_progress
+from storage import QUESTION_LIMIT, export, load_progress, save_progress
 
 
 # 用途：打开指定编号的本地样本或线上问题，受限时停止整批任务。
@@ -40,7 +40,7 @@ def try_question(page, qid: str, target: int = 10, samples=None) -> dict:
 
 
 # 用途：按顺序尝试不同问题，达到合格题数上限或候选用尽后返回全部尝试日志。
-def collect_batch(page, ids: list[str], folder, samples=None, limit=20) -> list[dict]:
+def collect_batch(page, ids: list[str], folder, samples=None, limit=QUESTION_LIMIT) -> list[dict]:
     logs = load_progress(folder)
     seen = {log["id"] for log in logs}
     success_count = len(logs)
@@ -89,12 +89,12 @@ def run_batch(page, folder, samples=None):
         print("已有 answers.csv，未覆盖")
         return len(load_progress(folder))
     ids = []
-    if len(load_progress(folder)) < 20:
+    if len(load_progress(folder)) < QUESTION_LIMIT:
         ids = topic_questions(page) if samples is None else list(samples)
     logs = collect_batch(page, ids, folder, samples)
     results = split_results(logs)
     ready = results["ready"]
-    print(f"达标 {len(ready)}/20，待检查", results["issues"])
-    if len(ready) == 20:
+    print(f"达标 {len(ready)}/{QUESTION_LIMIT}，待检查", results["issues"])
+    if len(ready) == QUESTION_LIMIT:
         print("读回一致，数据行数", export(ready, path))
     return len(ready)

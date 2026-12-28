@@ -23,7 +23,7 @@ def sample(qid):
     cards += card(qid, 5, "预览<button>阅读全文</button>")
     cards += card(qid, 6, '逗号, "引号"<br>第二行')
     cards += "".join(card(qid, i, f"虚构回答{i}") for i in range(7, 16))
-    return f'''<h1 class="QuestionHeader-title">虚构题{qid}</h1>
+    return f'''<div class="PageHeader"><h1 class="QuestionHeader-title">浮栏</h1></div><div class="QuestionHeader"><h1 class="QuestionHeader-title">虚构题{qid}</h1></div>
     <script>document.body.innerHTML='干扰'</script>
     <div class="QuestionRichText"><span class="RichText">补充</span></div>
     <div id="QuestionAnswers-answers">{cards}</div>{card(qid, 98, "侧栏")}'''
@@ -55,7 +55,7 @@ def check(page, browser):
             record["answers"][:3])
     compare("拿够就停", "虚构回答13", record["answers"][-1])
     interactive = browser.new_page(offline=True)
-    interactive.set_content('''<h1 class="QuestionHeader-title">虚构题</h1>
+    interactive.set_content('''<div class="PageHeader"><h1 class="QuestionHeader-title">浮栏</h1></div><div class="QuestionHeader"><h1 class="QuestionHeader-title">虚构题</h1></div>
         <div id="QuestionAnswers-answers" style="min-height:3000px">'''
         + card(1, 1, '预览<button>阅读全文</button>') + '</div>')
     interactive.evaluate("""extra => {
@@ -92,23 +92,23 @@ def check(page, browser):
     with TemporaryDirectory() as tmp:
         folder = Path(tmp) / "out"
         one = Path(tmp) / "101.html"
-        one.write_text('<h1 class="QuestionHeader-title">借阅</h1><div id="QuestionAnswers-answers">'
+        one.write_text('<div class="PageHeader"><h1 class="QuestionHeader-title">浮栏</h1></div><div class="QuestionHeader"><h1 class="QuestionHeader-title">借阅</h1></div><div id="QuestionAnswers-answers">'
                        + card(101, 1, "可以") + '</div>', encoding="utf-8")
         compare("未达标状态", "还差 9 条", try_question(page, "101", samples={"101": one})["status"])
         paths = {}
-        for i in range(1, 21):
+        for i in range(1, 11):
             path = Path(tmp) / f"{i}.html"
             path.write_text(sample(i), encoding="utf-8")
             paths[str(i)] = path
-        run_batch(page, folder, dict(list(paths.items())[:19]))
+        run_batch(page, folder, dict(list(paths.items())[:9]))
         output = folder / "answers.csv"
-        compare("19 题进度与最终文件", (19, False), (len(list(folder.glob("*.json"))), output.exists()))
+        compare("9 题进度与最终文件", (9, False), (len(list(folder.glob("*.json"))), output.exists()))
         run_batch(page, folder, paths)
         with output.open(encoding="utf-8-sig", newline="") as file:
             reader = csv.DictReader(file)
             rows = list(reader)
             compare("表头", ["问题名", "问题具体内容", "回答信息"], reader.fieldnames)
-        compare("续采后题数和行数", (20, 200), (len({r["问题名"] for r in rows}), len(rows)))
+        compare("续采后题数和行数", (10, 100), (len({r["问题名"] for r in rows}), len(rows)))
         compare("换行读回", '逗号, "引号"\n第二行', rows[2]["回答信息"])
         before = output.stat().st_mtime_ns
         run_batch(page, folder, paths)

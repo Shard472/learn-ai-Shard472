@@ -5,6 +5,7 @@ from pathlib import Path
 
 from answers import collection_status
 
+QUESTION_LIMIT = 10
 FIELDS = ["问题名", "问题具体内容", "回答信息"]
 
 
@@ -58,10 +59,10 @@ def load_progress(folder):
     return logs
 
 
-# 用途：用第 24 课的三步导出 200 行，并逐行读回核对。
+# 用途：用第 24 课的三步导出 100 行，并逐行读回核对。
 def export(ready, path):
-    if len(ready) != 20 or any(len(r["answers"]) != 10 for r in ready):
-        raise ValueError("需要 20 题，每题 10 条")
+    if len(ready) != QUESTION_LIMIT or any(len(r["answers"]) != 10 for r in ready):
+        raise ValueError("需要 10 题，每题 10 条")
     rows = make_rows(ready)
     save_csv(path, rows)
     result = load_csv(path)

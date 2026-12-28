@@ -12,7 +12,7 @@ CARDS = AREA + " .AnswerItem"
 
 # 用途：从问题页返回标题字符串，不带页面标签名或网站后缀。
 def read_title(page) -> str:
-    return(page.locator("h1.QuestionHeader-title").inner_text().strip())
+    return(page.locator(".QuestionHeader h1.QuestionHeader-title").inner_text().strip())
 
 
 # 用途：返回提问者补充的描述，模拟页没有描述时返回空字符串。
@@ -124,7 +124,7 @@ def collect_answers(page, qid, target, live, max_rounds=5):
 
 # 用途：返回包含问题标题和展开后描述的字典。
 def read_header(page, live) -> dict:
-    heading = page.locator("h1.QuestionHeader-title")
+    heading = page.locator(".QuestionHeader h1.QuestionHeader-title")
     if heading.count() != 1 or not heading.is_visible():
         raise ValueError("标题缺失或不唯一")
     title = read_title(page)
